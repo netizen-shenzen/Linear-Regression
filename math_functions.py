@@ -18,6 +18,8 @@ def loss(data_list: list[tuple[float, float]], a: float, b: float):
 
 def actualisation(a, b, l_a, l_b, rate):
     """ Updates the parameters a and b using the gradients l_a and l_b and a learning rate."""
-    return a - rate * l_a, b - rate * l_b
+    new_a = a - rate * l_a
+    new_b = b - rate * l_b
+    return new_a, new_b
 
 
