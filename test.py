@@ -4,10 +4,10 @@ from time import time
 data_list = []
 a_to_find = 0.4
 b_to_find = 3
-learning_rate = 0.00001
-epoch = 150000
+learning_rate = 0.0001
+epoch = 1500000
 
-a_model = 0.2
+a_model = 0.41
 b_model = 3.1
 
 print("data_generation ...")
@@ -24,8 +24,10 @@ start = time()
 for i in range(epoch):
     l, l_a, l_b = loss(data_list, a_model, b_model)
     a_model, b_model = actualisation(a_model, b_model, l_a, l_b, learning_rate)
+    print(f"\rProgression : {i / epoch * 100:.2f}%", end="", flush=True)
 
 end = time()
+print("")
 print(f"[Training time]   : {end - start} seconds")
 
 a_diff = abs(a_model - a_to_find)
